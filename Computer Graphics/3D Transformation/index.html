@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All 3D Transformations</title>
+
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-image: url("https://static1.srcdn.com/wordpress/wp-content/uploads/2022/07/Oppenheimer-Header.jpg");
+      background-size: cover;
+      overflow: hidden;
+    }
+
+    .container {
+      perspective: -800px;
+      /* Enables 3D depth */
+    }
+
+    .box {
+      width: 150px;
+      height: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #000;
+      font-size: 18px;
+      font-weight: bold;
+
+      transform-style: preserve-3d;
+      animation: all3D 5s linear;
+      animation-fill-mode: forwards;
+      /* Retain final state after animation */
+
+      border-radius: 10px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* fills the card nicely */
+      display: block;
+      /* removes inline gaps */
+    }
+
+
+    @keyframes all3D {
+
+      /* Start – far, flat, center */
+      0% {
+        transform:
+          translateX(0) translateY(0) translateZ(-200px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale3d(0.8, 0.8, 0.8);
+      }
+
+      /* Flick to the left */
+      50% {
+        transform:
+          translateX(-220px) translateY(-40px) translateZ(-100px) rotateX(20deg) rotateY(-45deg) rotateZ(-25deg) scale3d(0.9, 0.9, 0.9);
+      }
+
+      /* Flying toward viewer */
+      100% {
+        transform:
+          translateX(0) translateY(0) translateZ(220px) rotateX(180deg) rotateY(180deg) rotateZ(180deg) scale3d(1.3, 1.3, 1.3);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="box">
+      <img src="King_Card.jpg" alt="Card Image">
+    </div>
+
+  </div>
+</body>
+
+</html>
